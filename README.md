@@ -1,41 +1,44 @@
-# ✈️ DelayScope: Data-Driven Analysis & Forecasting of U.S. Flight Delays
+# DelayScope — U.S. Flight Delay Analytics
 
-**DelayScope** is a data mining and statistical learning project developed for the course EAS509 – Statistical Learning and Data Mining II at the University at Buffalo. It aims to uncover patterns in flight delay data and build predictive models using advanced R techniques.
+**R · Statistical learning · Exploratory analysis · PCA and clustering**
 
-## 📊 Objectives
+An academic project for EAS509 at the University at Buffalo examining flight delays using airline and airport metadata. The checked-in R Markdown implements exploratory analysis, dimensionality reduction and clustering.
 
-- Explore delay distributions across airlines, airports, and time
-- Use PCA and clustering to identify groups of similar flight delay behaviors
-- Forecast future delays using ARIMA models
-- Discover delay associations using rule mining
-- Deploy insights via an interactive R Shiny dashboard
+## Analytical architecture
 
-## 🔧 Methods & Tools
+```mermaid
+flowchart TD
+ A[Flights CSV] --> D[Join by IATA codes]
+ B[Airlines CSV] --> D
+ C[Airports CSV] --> D
+ D --> E[Missing value audit]
+ E --> F[Exclude cancelled and diverted flights]
+ F --> G[Delay distributions and group summaries]
+ F --> H[Complete delay component records]
+ H --> I[Scaling and PCA]
+ I --> J[First five PCs]
+ J --> K[K-means with three clusters]
+ K --> L[Cluster delay summaries]
+```
 
-- **Languages**: R
-- **Packages**: `dplyr`, `tidyr`, `ggplot2`, `plotly`, `forecast`, `tseries`, `arules`, `shiny`
-- **Techniques**: PCA, KMeans, Hierarchical Clustering, ARIMA, Association Rules
+## Implementation
 
-## 📂 Dataset
+| Stage | Method |
+| --- | --- |
+| Data | Flights, airline and airport CSVs |
+| Enrichment | Left joins for airline, origin and destination metadata |
+| Quality | Missingness inspection; cancelled/diverted filtering |
+| EDA | Boxplots, histograms, monthly means, airport and airline summaries |
+| PCA | Scaled delay components, variance explained and biplot |
+| Clustering | K-means, 3 centers, 25 starts, seed 123 |
+| Interpretation | Mean arrival delay by cluster |
 
-- [Flight Delays Dataset (Kaggle)](https://www.kaggle.com/datasets/usdot/flight-delays)
-  - `airlines.csv`
-  - `airports.csv`
-  - `flights.csv`
+## Reproduce the analysis
 
-## 📈 Visualization
+Download the [US DOT flight delays dataset](https://www.kaggle.com/datasets/usdot/flight-delays). Open [project1.1.Rmd](project1.1.Rmd) in RStudio, update the hardcoded local CSV paths, install required packages (dplyr, readr, naniar, ggplot2, tidyr), and run chunks sequentially.
 
-Interactive Shiny dashboard featuring:
-- Delay heatmaps and trends
-- Clustering visualizations
-- Forecast plots
+## Evaluation and limitations
 
-## 📚 References
+This notebook performs descriptive analysis rather than establishing an operational flight-delay predictor. Arrival delay is included in PCA, so clusters should not be interpreted as pre-flight predictive features. Complete-case selection may introduce bias. ARIMA forecasting, association rules and Shiny were stated as objectives in the previous documentation; they are not established by the checked-in notebook reviewed here. No independent runtime validation was performed.
 
-- L. Ma & O. Shangheng (2021), *Journal of Intelligent Systems*
-- A. Kalliguddi & A. Leboulluec (2017), *Universal Journal of Management*
-- C. Li et al. (2024), *Transportation Research*
-
----
-
-> This project highlights how real-world data and statistical learning can be combined to tackle complex challenges in air travel logistics.
+**Author:** [Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7)
