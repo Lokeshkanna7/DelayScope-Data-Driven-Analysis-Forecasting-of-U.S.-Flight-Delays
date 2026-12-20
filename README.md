@@ -4,6 +4,17 @@
 
 An academic project for EAS509 at the University at Buffalo examining flight delays using airline and airport metadata. The checked-in R Markdown implements exploratory analysis, dimensionality reduction and clustering.
 
+## How to interpret a cluster
+
+Compare the distribution of delays within each group against the airline and month summaries. Cluster numbers are arbitrary. A group of historically late routes does not predict whether a future flight will be late.
+
+```r
+install.packages(c("dplyr","readr","naniar","ggplot2","tidyr","rmarkdown"))
+rmarkdown::render("project1.1.Rmd")
+```
+
+Set the three file paths first and check that a join does not multiply flights.
+
 ## Analytical architecture
 
 ```mermaid
@@ -41,4 +52,4 @@ Download the [US DOT flight delays dataset](https://www.kaggle.com/datasets/usdo
 
 This notebook performs descriptive analysis rather than establishing an operational flight-delay predictor. Arrival delay is included in PCA, so clusters should not be interpreted as pre-flight predictive features. Complete-case selection may introduce bias. ARIMA forecasting, association rules and Shiny were stated as objectives in the previous documentation; they are not established by the checked-in notebook reviewed here. No independent runtime validation was performed.
 
-**Author:** [Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7)
+[Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7) · [LinkedIn](https://www.linkedin.com/in/lokeshkannarajaram/) · [Portfolio](https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/)
